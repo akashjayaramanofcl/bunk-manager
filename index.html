@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunk Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🎓 Bunk Manager</h1>
+            <p>Track your absents efficiently.</p>
+        </header>
+
+        <!-- Add New Course Section -->
+        <section class="add-course-box">
+            <input type="text" id="courseName" placeholder="Course Name (e.g., Math)">
+            <input type="number" id="maxBunks" placeholder="Max Bunks allowed">
+            <button onclick="addCourse()">+ Add Course</button>
+        </section>
+
+        <!-- Dashboard Visualization -->
+        <div id="dashboard" class="dashboard-grid">
+            <!-- Courses will appear here via JavaScript -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

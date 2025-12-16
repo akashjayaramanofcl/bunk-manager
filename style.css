@@ -1,0 +1,209 @@
+/* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 20px; /* Padding for mobile edges */
+    color: #333;
+    -webkit-tap-highlight-color: transparent; /* Removes highlight on mobile tap */
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+/* Input Section */
+.add-course-box {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    flex: 1;
+    font-size: 16px; /* Prevents zoom on iPhone */
+}
+
+button {
+    background-color: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.98); /* Click effect */
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    /* Responsive grid: fits as many as possible, minimum width 280px */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Course Card */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Stats Text */
+.stats {
+    font-size: 0.95em;
+    color: #555;
+    margin-bottom: 15px;
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 6px;
+    line-height: 1.5;
+}
+
+.stats strong {
+    color: #2d3436;
+    font-size: 1.1em;
+}
+
+/* Progress Bar */
+.progress-container {
+    background-color: #dfe6e9;
+    border-radius: 10px;
+    height: 12px;
+    width: 100%;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    transition: width 0.4s ease;
+    border-radius: 10px;
+}
+
+/* Action Buttons */
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto; /* Pushes buttons to bottom */
+}
+
+.btn-absent {
+    background-color: #ff7675;
+    flex: 1; /* Takes up remaining space */
+}
+
+.btn-delete {
+    background-color: #b2bec3;
+    width: 50px; /* Fixed width for delete */
+}
+
+/* Logs */
+.logs {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed #eee;
+    max-height: 120px;
+    overflow-y: auto;
+    font-size: 0.85em;
+}
+
+.log-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    color: #636e72;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS (The Magic Part)
+   ========================================= */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    /* Stack the input form vertically */
+    .add-course-box {
+        flex-direction: column;
+    }
+
+    input, button {
+        width: 100%; /* Full width for easy tapping */
+        box-sizing: border-box; /* Includes padding in width calculation */
+    }
+
+    /* Force grid to 1 column on small phones */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* New Style for Log Delete Button */
+.log-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.log-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.btn-log-delete {
+    background: none;
+    border: none;
+    color: #ff7675;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 10px;
+    line-height: 1;
+}
+
+.btn-log-delete:hover {
+    color: #d63031;
+    background-color: rgba(255, 0, 0, 0.05);
+    border-radius: 50%;
+}
